@@ -10,7 +10,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
@@ -33,7 +34,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// Esto permite que el middleware de autenticación de Identity procese las cookies y los usuarios correctamente.
+// Esto permite que el middleware de autenticaciï¿½n de Identity procese las cookies y los usuarios correctamente.
 app.UseAuthentication(); 
 
 app.UseAuthorization();
